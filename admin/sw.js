@@ -1,8 +1,11 @@
 /* Admin-scope-only service worker. Never intercept external services or requests outside /admin/. */
 const CACHE_PREFIX = "admin-shell-";
-const CACHE_NAME = "admin-shell-v4";
+const CACHE_NAME = "admin-shell-v7";
 const SHELL = ["./","./offline.html","./admin-pwa.js","./admin-pwa.css",
-  "./admin-icons/icon-192.png","./admin-icons/icon-512.png","./admin-icons/icon-maskable-512.png"];
+  "./admin-icons/icon-192.png","./admin-icons/icon-512.png","./admin-icons/icon-maskable-512.png",
+"./admin-icons/brand/logo-light.png",
+"./admin-icons/brand/logo-dark.png",
+"./admin-icons/brand/logo-apk.png"];
 const ADMIN_BASE = new URL("./", self.registration.scope);
 self.addEventListener("install", event => {
   event.waitUntil((async () => {

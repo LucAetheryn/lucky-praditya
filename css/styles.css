@@ -141,3 +141,45 @@ body.authing{overflow:hidden}body.authing #adm{display:block}body.authing #site{
 .auth .tl button,.auth .pr{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--tx);cursor:pointer;font:inherit}
 .auth .pr{background:var(--pri);border-color:var(--pri)}
 #rl{position:fixed;inset:0;z-index:400;background:rgba(8,8,12,.82);backdrop-filter:blur(8px)}#rl .auth{background:transparent}
+
+
+/* PETA RASI — public-facing visual system. Control Center remains untouched. */
+body:not(.admin){--bg:#070A14;--surf:#11162A;--line:#2A3354;--tx:#FFF4D6;--mu:#9AA3C0;--pri:#8B6CF6;--sec:#7DD3FC;--acc:#F59E0B;background:#070A14;color:var(--tx);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+body:not(.admin)::before{background:radial-gradient(ellipse at 78% 12%,rgba(139,108,246,.13),transparent 42%),radial-gradient(ellipse at 12% 68%,rgba(125,211,252,.07),transparent 45%),#070A14}
+body:not(.admin) h1,body:not(.admin) h2,body:not(.admin) .hero h1{font-family:Cinzel,Georgia,serif;letter-spacing:.015em}
+body:not(.admin) .sec{max-width:1180px;padding:76px 22px}
+body:not(.admin) .sec>h2{font-size:clamp(1.7rem,4vw,2.45rem);color:#FFF4D6}
+body:not(.admin) .hero{background:transparent;border:0;box-shadow:none;padding:clamp(20px,4vw,48px)}
+body:not(.admin) .hero h1{font-size:clamp(2.7rem,7.5vw,5.7rem);font-weight:500;line-height:1.08;background:linear-gradient(120deg,#FFF4D6 12%,#C9BDFB 60%,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+body:not(.admin) .hero .role{font-size:1.05rem;color:#FFF4D6}
+body:not(.admin) .hero .mu,body:not(.admin) .mu{color:#9AA3C0}
+body:not(.admin) .card:not(.hero):not(.constellation-card){background:#11162A;border:1px solid #2A3354;box-shadow:none;border-radius:18px}
+body:not(.admin) .top{top:calc(env(safe-area-inset-top,0px) + 12px)}
+body:not(.admin) .isl{background:rgba(17,22,42,.94);border:1px solid #2A3354;backdrop-filter:blur(16px);box-shadow:0 14px 42px #0008}
+body:not(.admin) .btn{background:#8B6CF6;color:#fff;border:1px solid #8B6CF6;box-shadow:none}
+body:not(.admin) .btn.o{background:transparent;color:#D8D0FF;border-color:#62548F}
+body:not(.admin) .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body:not(.admin) .cn{display:flex;align-items:center;gap:14px;min-height:86px;padding:18px 20px;text-decoration:none;background:#11162A;border:1px solid #2A3354;border-radius:16px;transition:border-color .2s,transform .2s,box-shadow .2s}
+body:not(.admin) .cn .ci{width:36px;height:36px;display:grid;place-items:center;color:#C9BDFB}
+body:not(.admin) .cn .ci svg{width:25px;height:25px}
+body:not(.admin) .cn:hover,body:not(.admin) .cn:focus-visible{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 0 24px color-mix(in srgb,var(--ac) 20%,transparent)}
+body:not(.admin) .hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body:not(.admin) .hc{padding:14px;text-align:left;color:inherit;cursor:pointer}
+body:not(.admin) .ht{aspect-ratio:16/9;height:auto;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#211B42,#132A3A)}
+body:not(.admin) .htimg{width:100%;height:100%;object-fit:cover}
+body:not(.admin) .hp{left:12px;bottom:12px;border-radius:999px;background:#070A14dd;padding:7px 11px}
+body:not(.admin) .sec p{max-width:65ch}
+body:not(.admin) .constellation-card{grid-column:span 2;min-height:310px;padding:18px;background:radial-gradient(ellipse at center,#171b38 0%,#0b1020 72%);border:1px solid #2A3354;border-radius:22px;display:grid;place-items:center;overflow:hidden}
+body:not(.admin) .constellation-wrap{width:100%;max-width:390px;text-align:center}
+body:not(.admin) .constellation{width:100%;height:auto;overflow:visible}
+body:not(.admin) .const-lines line{stroke:#6D65A4;stroke-width:1;stroke-opacity:.58;stroke-dasharray:4 5;animation:const-draw 2.2s ease-out both}
+body:not(.admin) .const-core-halo{fill:#8B6CF6;opacity:.12;filter:drop-shadow(0 0 12px #8B6CF6)}
+body:not(.admin) .const-core{fill:#FFF4D6;filter:drop-shadow(0 0 9px #C9BDFB)}
+body:not(.admin) .constellation a{cursor:pointer;outline:none}
+body:not(.admin) .const-node{fill:#7DD3FC;stroke:#070A14;stroke-width:2;transition:r .2s,fill .2s;filter:drop-shadow(0 0 5px #7DD3FC)}
+body:not(.admin) .constellation a:hover .const-node,body:not(.admin) .constellation a:focus .const-node{r:8;fill:#FFF4D6}
+body:not(.admin) .constellation text{font:10px "Space Grotesk",sans-serif;fill:#C7CBE0;pointer-events:none}
+body:not(.admin) .const-caption{font:10px "Space Grotesk",sans-serif;letter-spacing:.22em;color:#9AA3C0}
+@keyframes const-draw{from{stroke-dashoffset:40;opacity:.1}to{stroke-dashoffset:0;opacity:.58}}
+@media(max-width:720px){body:not(.admin) .sec{padding:62px 16px}body:not(.admin) .cg,body:not(.admin) .hg{grid-template-columns:1fr}body:not(.admin) .constellation-card{grid-column:1/-1;min-height:270px}body:not(.admin) .hero{padding:24px 8px}}
+@media(prefers-reduced-motion:reduce){body:not(.admin) .const-lines line{animation:none}body:not(.admin) .cn{transition:none}}
