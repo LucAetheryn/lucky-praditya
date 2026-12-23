@@ -76,6 +76,7 @@ with sync_playwright() as p:
     ok('admin sees full config incl. hidden connection',pg.evaluate("saved.connections.length")==2)
     creates=pg.evaluate("__S.creates");fr=[f for f in pg.frames if f!=pg.main_frame]
     ok('Live Preview iframe renders draft',len(fr)==1 and len(fr[0].inner_html('#site'))>1000)
+    ok('Live Preview excludes splash overlay and stylesheet',fr[0].query_selector('#lp-cosmic-layer') is None and 'cosmic-splash.css' not in pg.evaluate("document.getElementById('pvf').srcdoc"))
     ok('iframe: no Supabase client / auth / SDK tag',creates==1 and fr[0].evaluate("typeof sb==='function'?sb()===null:true") and 'supabase-js' not in pg.evaluate("document.getElementById('pvf').srcdoc"))
     # edit + save
     pg.click('button[data-tab=cont]');pg.fill('input[data-p=name]','Edited Name');pg.wait_for_timeout(400)

@@ -1,10 +1,12 @@
 /* Routing and boot. Loaded last: SRC must be captured after every script tag exists, because the Live Preview re-renders it.
    The Supabase SDK tag is removed from SRC so the preview iframe never loads the SDK or creates a client. */
-const SRC="<!DOCTYPE html>"+document.documentElement.outerHTML
-  .replace(/<script[^>]*supabase-js[^>]*><\/script>\s*/gi,"")
-  .replace(/<script[^>]*admin-pwa\.js[^>]*><\/script>\s*/gi,"")
-  .replace(/<link[^>]*rel=["']manifest["'][^>]*>\s*/gi,"")
-  .replace(/<link[^>]*admin-pwa\.css[^>]*>\s*/gi,"");
+/* Build an isolated public-site document for the Live Preview.
+   The Admin splash is deliberately excluded: its fixed, full-screen layer would sit
+   above the preview content and make cards/sections appear to stack or overlap. */
+const previewRoot=document.documentElement.cloneNode(true);
+previewRoot.querySelector("#lp-cosmic-layer")?.remove();
+previewRoot.querySelectorAll('script[src*="supabase-js"],script[src*="admin-pwa.js"],script[src*="cosmic-splash.js"],link[rel="manifest"],link[href*="admin-pwa.css"],link[href*="cosmic-splash.css"]').forEach(el=>el.remove());
+const SRC="<!DOCTYPE html>"+previewRoot.outerHTML;
 let gate=0,ROUTED=false;
 const isAdminPath=()=>location.pathname.includes("/admin/");
 const isAdminRoute=()=>isAdminPath()||location.hash==="#admin";
