@@ -1,6 +1,6 @@
 /* Admin-scope-only service worker. Never intercept external services or requests outside /admin/. */
 const CACHE_PREFIX = "admin-shell-";
-const CACHE_NAME = "admin-shell-v8";
+const CACHE_NAME = "admin-shell-v9";
 const SHELL = ["./","./offline.html","./admin-pwa.js","./admin-pwa.css",
   "./admin-icons/icon-192.png","./admin-icons/icon-512.png","./admin-icons/icon-maskable-512.png",
 "./admin-icons/brand/logo-light.png",
