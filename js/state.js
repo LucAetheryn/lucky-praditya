@@ -7,7 +7,9 @@ let PUB=null,PVM=false,introOn=false,built=false,FB=false,ready=false,pt;const O
 const applyTheme=t=>{
   if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;
 };
-try{applyTheme(localStorage.getItem("lp_theme"))}catch(e){}
+const sysLight=matchMedia("(prefers-color-scheme:light)"),storedTheme=()=>{try{return localStorage.getItem("lp_theme")}catch(e){return null}},systemTheme=()=>sysLight.matches?"light":"dark";
+applyTheme(storedTheme()||systemTheme());
+sysLight.addEventListener?.("change",()=>{if(!storedTheme())applyTheme(systemTheme())});
 addEventListener("storage",e=>{
   if(e.key==="lp_theme")applyTheme(e.newValue);
 });
