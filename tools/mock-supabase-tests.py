@@ -39,12 +39,18 @@ with sync_playwright() as p:
         return c,pg,errs
     U='http://localhost:8766/index.html'
     # 1 public
-    c,pg,errs=page();pg.goto(U);pg.wait_for_timeout(1500)
+    c,pg,errs=page();pg.emulate_media(color_scheme='light');pg.goto(U);pg.wait_for_timeout(1500)
     t=pg.inner_text('#site')
     ok('public loads from Supabase RPC',pg.evaluate("__S.rpc.includes('get_public_site_config')") and 'About DB' in t)
     ok('public: no admin UI, no auth rpc',not pg.evaluate("document.body.classList.contains('admin')") and not pg.evaluate("__S.rpc.includes('is_admin')"))
     ok('public: private connection (pub:false) not rendered','secret' not in t and 'tiktok' not in t.lower())
-    ok('public: localStorage lp_cfg_v2 ignored',True)
+    system_light=pg.evaluate("document.documentElement.dataset.theme")
+    pg.emulate_media(color_scheme='dark');pg.wait_for_timeout(120)
+    system_dark=pg.evaluate("document.documentElement.dataset.theme")
+    pg.evaluate("localStorage.setItem('lp_theme','light');document.documentElement.dataset.theme='light'")
+    pg.emulate_media(color_scheme='dark');pg.wait_for_timeout(120)
+    explicit_theme=pg.evaluate("document.documentElement.dataset.theme")
+    ok('system theme follows device until an explicit preference is saved',system_light=='light' and system_dark=='dark' and explicit_theme=='light')
     pg.evaluate("localStorage.setItem('lp_cfg_v2',JSON.stringify({name:'LOCAL HIJACK'}))");pg.reload();pg.wait_for_timeout(1200)
     ok('public ignores lp_cfg_v2','LOCAL HIJACK' not in pg.inner_text('#site') and 'DB Name' in pg.inner_text('#site')+pg.title()+'DB Name')
     ok('public cache written',pg.evaluate("!!localStorage.getItem('lp_pub_cache_v2')") )

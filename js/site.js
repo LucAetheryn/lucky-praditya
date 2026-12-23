@@ -7,7 +7,7 @@ function constellationHTML(c){
   const pts=[[154,34],[250,78],[280,164],[210,228],[94,205],[38,118],[100,78]];
   const lines=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[0,3],[1,6]];
   const edges=lines.map(([a,b])=>`<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}"/>`).join("");
-  const nodes=links.map((x,i)=>{const [px,py]=pts[(i+1)%pts.length];const u=x.p==="email"&&x.url&&!/^mailto:/.test(x.url)?"mailto:"+x.url:x.url;return `<a href="${esc(u)}" ${u.startsWith("mailto:")?"":'target="_blank" rel="noopener noreferrer"'} aria-label="Open ${esc(plat(x).name)}"><circle class="const-node" cx="${px}" cy="${py}" r="5"/><text x="${px}" y="${py+19}" text-anchor="middle">${esc(plat(x).name)}</text></a>`}).join("");
+  const nodes=links.map((x,i)=>{const [px,py]=pts[(i+1)%pts.length];const u=x.p==="email"&&x.url&&!/^mailto:/.test(x.url)?"mailto:"+x.url:x.url;return `<a href="${esc(u)}" ${u.startsWith("mailto:")?"":'target="_blank" rel="noopener noreferrer"'} aria-label="Open ${esc(plat(x).name)}"><circle cx="${px}" cy="${py+6}" r="26" fill="transparent"/><circle class="const-node" cx="${px}" cy="${py}" r="5"/><text x="${px}" y="${py+19}" text-anchor="middle">${esc(plat(x).name)}</text></a>`}).join("");
   return `<div class="constellation-wrap"><svg class="constellation" viewBox="0 0 320 270" role="img" aria-label="Interactive constellation map of public connections"><g class="const-lines">${edges}</g><circle class="const-core-halo" cx="154" cy="130" r="29"/><path class="const-core" d="M154 91l8 30 30 9-30 8-8 30-8-30-30-8 30-9z"/>${nodes}</svg><span class="const-caption">A MAP OF CONNECTIONS</span></div>`;
 }
 function sec(s,c){
@@ -53,10 +53,10 @@ $("#site").addEventListener("click",e=>{const t=e.target,g=t.closest("[data-go]"
   if(i){$("#isl").classList.toggle("open");return}
   if(g)go(g.dataset.go);if(f){filt=f.dataset.f;render(cfg(),document.body.classList.contains("admin"))}
   if(h)story(+h.dataset.hl);
-  if(m){e.preventDefault();toast(m.dataset.miss+": URL belum diatur (Control Center → Links).")}
+  if(m){e.preventDefault();toast(m.dataset.miss+": URL belum diatur (Control Center → Connections).")}
   if(a){const c=cfg(),k=a.dataset.act;
     if(k==="top")scrollTo({top:0,behavior:RM?"auto":"smooth"});
-    if(k==="mail"){const u=email(c);u?location.href="mailto:"+u.replace(/^mailto:/,""):toast("Email belum diatur (Control Center → Links).")}
-    if(k==="copy"){const u=email(c);u?navigator.clipboard?.writeText(u).then(()=>toast("Email copied."),()=>toast(u)):toast("Email belum diatur (Control Center → Links).")}
+    if(k==="mail"){const u=email(c);u?location.href="mailto:"+u.replace(/^mailto:/,""):toast("Email belum diatur (Control Center → Connections).")}
+    if(k==="copy"){const u=email(c);u?navigator.clipboard?.writeText(u).then(()=>toast("Email copied."),()=>toast(u)):toast("Email belum diatur (Control Center → Connections).")}
     if(k==="share"){const u=location.href.split("#")[0];navigator.share?navigator.share({title:c.name,url:u}).catch(()=>{}):navigator.clipboard?.writeText(u).then(()=>toast("Link copied."),()=>toast(u))}}});
 addEventListener("scroll",()=>{const p=$("#pg");if(p){const m=document.documentElement.scrollHeight-innerHeight;p.style.width=(m>0?scrollY/m*100:0)+"%"}},{passive:true});

@@ -434,3 +434,11 @@ body:not(.admin) .cn:focus-visible {
     margin-bottom: 24px;
   }
 }
+
+
+/* Warm neutral constellation and highlight accents. */
+body:not(.admin) .const-lines line{stroke:var(--sec);stroke-opacity:.45}
+body:not(.admin) .const-core,body:not(.admin) .const-core-halo{fill:var(--sec);filter:none}
+body:not(.admin) .const-node{fill:var(--sec);stroke:var(--bg);filter:none}
+body:not(.admin) .constellation a:hover .const-node,body:not(.admin) .constellation a:focus .const-node{fill:var(--tx)}
+body:not(.admin) .ht{background:var(--raise)}
