@@ -48,6 +48,10 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('lp_cfg_v2',JSON.stringify({name:'LOCAL HIJACK'}))");pg.reload();pg.wait_for_timeout(1200)
     ok('public ignores lp_cfg_v2','LOCAL HIJACK' not in pg.inner_text('#site') and 'DB Name' in pg.inner_text('#site')+pg.title()+'DB Name')
     ok('public cache written',pg.evaluate("!!localStorage.getItem('lp_pub_cache_v2')") )
+    pg.wait_for_timeout(300)
+    ok('public hero brand images load',pg.evaluate("Array.from(document.querySelectorAll('#site .lp-site-hero-logo img')).length===2 && Array.from(document.querySelectorAll('#site .lp-site-hero-logo img')).every(i=>i.complete&&i.naturalWidth>0)"))
+    ok('public navigation brand images load',pg.evaluate("Array.from(document.querySelectorAll('#site .lp-site-nav-logo img')).length===2 && Array.from(document.querySelectorAll('#site .lp-site-nav-logo img')).every(i=>i.complete&&i.naturalWidth>0)"))
+    ok('favicon uses APK logo',pg.evaluate("document.querySelector('link[rel=icon]')?.getAttribute('href')?.includes('logo-apk.png')"))
     ok('no page errors (public)',not errs,errs)
     c.close()
     # 2 unauth admin
