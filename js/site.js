@@ -1,5 +1,5 @@
 /* Public site rendering, search island, story overlay and site event handlers. */
-const LP_SITE_SCRIPT = document.querySelector('script[src$="js/site.js"]');
+const LP_SITE_SCRIPT = document.querySelector('script[src*="js/site.js"]');
 const LP_SITE_ROOT = new URL("../", LP_SITE_SCRIPT ? LP_SITE_SCRIPT.src : location.href);
 const lpBrandAsset = name => new URL("admin/admin-icons/brand/" + name, LP_SITE_ROOT).href;
 function constellationHTML(c){
